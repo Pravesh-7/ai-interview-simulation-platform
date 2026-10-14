@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import Timer from "./Timer";
 import WebcamSimulation from "./WebcamSimulation";
-import CodeEditor from "./CodeEditor";
 
 export default function ActiveInterview({
   questions,
@@ -111,8 +110,6 @@ export default function ActiveInterview({
           {evaluating ? "Evaluating..." : "Evaluate Answers"}
         </button>
       </div>
-      
-      <CodeEditor />
     </>
   );
 }

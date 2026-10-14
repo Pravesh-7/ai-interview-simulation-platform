@@ -7,26 +7,21 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 export function useInterviewAPI(token) {
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
 
   const fetchHistory = async () => {
     try {
+      setHistoryLoading(true);
       const res = await axios.get(`${API_URL}/api/interview/history`, {
         headers: { authorization: token }
       });
       setHistory(res.data);
     } catch (err) {
       console.log(err);
-      setHistory([
-        {
-          _id: "mock1",
-          role: "Mock Developer",
-          difficulty: "Medium",
-          questions: "1. Mock Question 1\n2. Mock Question 2",
-          createdAt: new Date().toISOString(),
-          evaluation: { overallScore: 85, technicalKnowledge: 8, communication: 9, confidence: 8, problemSolving: 9 }
-        }
-      ]);
+      setHistory([]);
+    } finally {
+      setHistoryLoading(false);
     }
   };
 
@@ -111,6 +106,7 @@ export function useInterviewAPI(token) {
   return {
     history,
     loading,
+    historyLoading,
     evaluating,
     fetchHistory,
     generateQuestions,

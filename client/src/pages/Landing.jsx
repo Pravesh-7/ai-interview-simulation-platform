@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FaRobot, FaMicrophone, FaCode, FaChartBar, FaFileAlt } from "react-icons/fa";
+import { FaRobot, FaMicrophone, FaChartBar, FaFileAlt, FaVideo } from "react-icons/fa";
 
 export default function Landing() {
   const containerVariants = {
@@ -25,9 +25,9 @@ export default function Landing() {
       desc: "Simulate a real face-to-face video interview. The AI speaks questions aloud and listens to your verbal answers."
     },
     {
-      icon: <FaCode className="text-4xl text-yellow-400 mb-4" />,
-      title: "Live Code Editor",
-      desc: "Tackle technical questions directly in the browser with our integrated Monaco Code Editor supporting JS, Python, Java, and C++."
+      icon: <FaVideo className="text-4xl text-yellow-400 mb-4" />,
+      title: "Interactive Modes",
+      desc: "Practice using speech, simulated webcam video, or typed responses with integrated countdown timers tailored to difficulty."
     },
     {
       icon: <FaChartBar className="text-4xl text-purple-400 mb-4" />,
@@ -78,7 +78,7 @@ export default function Landing() {
 
           <motion.p variants={itemVariants} className="text-xl md:text-2xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
             Experience hyper-realistic, AI-driven mock interviews based on your actual resume. 
-            Write code, speak naturally, and get immediate, actionable feedback.
+            Answer naturally, speak aloud, and get immediate, actionable feedback.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex justify-center gap-6">
