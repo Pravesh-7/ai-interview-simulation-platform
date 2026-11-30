@@ -5,15 +5,12 @@ const router = express.Router();
 
 const Interview = require("../models/Interview");
 const authMiddleware = require("../middleware/authMiddleware");
-
-const client = new OpenAI({
-  baseURL: "https://router.huggingface.co/v1",
-  apiKey: process.env.HF_TOKEN,
-});
+const { getAIClient } = require("../utils/aiClient");
 
 router.post("/", authMiddleware, async (req, res) => {
   try {
     const { questions, answers, interviewId } = req.body;
+    const { client, model } = getAIClient();
 
     const prompt = `
 You are an experienced technical interviewer.
@@ -40,7 +37,7 @@ You MUST return ONLY a valid, raw JSON object (without any markdown formatting l
 `;
 
     const completion = await client.chat.completions.create({
-      model: "deepseek-ai/DeepSeek-V3-0324",
+      model,
       messages: [
         {
           role: "user",

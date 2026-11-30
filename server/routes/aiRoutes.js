@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const OpenAI = require("openai");
+const { getAIClient } = require("../utils/aiClient");
 const Interview = require("../models/Interview");
 const authMiddleware = require("../middleware/authMiddleware");
 const multer = require("multer");
@@ -23,11 +24,6 @@ const upload = multer({
   }
 });
 
-const client = new OpenAI({
-  baseURL: "https://router.huggingface.co/v1",
-  apiKey: process.env.HF_TOKEN,
-});
-
 router.post(
   "/generate",
   authMiddleware,
@@ -36,11 +32,10 @@ router.post(
   try {
 
     const { role, difficulty, questionCount = 5 } = req.body;
+    const { client, model } = getAIClient();
 
     const completion = await client.chat.completions.create({
-
-      model: "deepseek-ai/DeepSeek-V3-0324",
-
+      model,
       messages: [
         {
           role: "user",
@@ -75,11 +70,10 @@ router.post(
 
   } catch (err) {
 
-    console.log("FULL ERROR:");
-    console.log(err);
+    console.error("AI Generation Error:", err.message || err);
 
     res.status(500).json({
-      message: "AI Generation Failed"
+      message: err.message || "AI Generation Failed"
     });
 
   }
@@ -102,8 +96,10 @@ router.post(
       const data = await pdfParse(dataBuffer);
       const resumeText = data.text;
 
+      const { client, model } = getAIClient();
+
       const completion = await client.chat.completions.create({
-        model: "deepseek-ai/DeepSeek-V3-0324",
+        model,
         messages: [
           {
             role: "user",
