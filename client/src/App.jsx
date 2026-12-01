@@ -59,6 +59,7 @@ function App() {
               <ProtectedRoute><InterviewPage /></ProtectedRoute>
             }
           />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
