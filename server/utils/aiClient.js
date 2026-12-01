@@ -7,7 +7,7 @@ function getAIClient() {
         baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
         apiKey: process.env.GEMINI_API_KEY,
       }),
-      model: "gemini-1.5-flash",
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       provider: "Google Gemini",
     };
   }
